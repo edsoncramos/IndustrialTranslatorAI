@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ambiente virtual
+venv/
+
+# Variáveis de ambiente
+.env
+
+# VS Code
+.vscode/
+
+# Áudios e vídeos
+server/audio/
+server/videos/
+server/output/
+server/temp/
+
+# Legendas geradas
+server/subtitles/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
