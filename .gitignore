@@ -28,3 +28,20 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Arquivos gerados automaticamente
+server/*.json
+server/*.txt
+server/*.tsv
+server/*.vtt
+
+# Arquivos temporários de legenda
+server/*.srt
+
+# Scripts de teste
+server/test_*.py
+server/teste.*
+
+# Cache do Python
+__pycache__/
+*.pyc

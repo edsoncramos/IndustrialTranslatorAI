@@ -1,51 +1,28 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
-from dotenv import load_dotenv
-
-from app.services.ollama_service import translate
-
-load_dotenv()
-
-app = FastAPI(
-    title="Industrial Translator AI",
-    version="2.0.0"
-)
+from app.services.audio_service import extract_audio
+from app.services.transcription_service import transcribe_audio
+from app.services.subtitle_service import translate_srt
 
 
-class TranslationRequest(BaseModel):
-    text: str
+VIDEO = "aula01.mp4"
 
 
-@app.get("/")
-def home():
-    return {
-        "status": "online",
-        "version": "2.0.0"
-    }
+def main():
+
+    print("=" * 60)
+    print("INDUSTRIAL TRANSLATOR AI")
+    print("=" * 60)
+
+    print("\n1. Extraindo áudio...")
+    extract_audio(VIDEO)
+
+    print("\n2. Gerando legendas...")
+    transcribe_audio("aula01.wav")
+
+    print("\n3. Traduzindo...")
+    translate_srt("aula01.srt")
+
+    print("\nProcesso concluído.")
 
 
-@app.get("/health")
-def health():
-    return {
-        "server": "ok"
-    }
-
-
-@app.post("/translate")
-def translate_text(req: TranslationRequest):
-
-    try:
-
-        result = translate(req.text)
-
-        return {
-            "success": True,
-            "translation": result
-        }
-
-    except Exception as e:
-
-        return {
-            "success": False,
-            "error": str(e)
-        }
+if __name__ == "__main__":
+    main()
